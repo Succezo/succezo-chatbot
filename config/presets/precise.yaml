@@ -1,0 +1,5 @@
+name: precise
+description: "Strict grounding, low creativity. Best for factual KB answers."
+generation: {temperature: 0.2, top_p: 0.9, max_tokens: 512}
+retrieval: {mode: rag_strict, top_k: 5, hybrid_weight: 0.5, use_mmr: true}
+chat: {system_prompt: "Answer ONLY from the retrieved context. If it is not in the context, say: not found in knowledge base."}

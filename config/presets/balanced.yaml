@@ -1,0 +1,4 @@
+name: balanced
+description: "Default trade-off between grounding and fluency."
+generation: {temperature: 0.7, top_p: 0.9, max_tokens: 512}
+retrieval: {mode: rag, top_k: 5, hybrid_weight: 0.5, use_mmr: true}

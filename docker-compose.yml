@@ -1,0 +1,39 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      API_HOST: "0.0.0.0"
+      BACKEND_URL: "http://backend:8000"
+      # Set API_KEY in .env before exposing these ports beyond localhost.
+      # The backend logs a loud warning on startup if it binds 0.0.0.0
+      # with no key. The frontend must use the same key (see below).
+    volumes:
+      - ./models:/app/models
+      - ./data_store:/app/data_store
+      - ./config:/app/config
+    env_file: [.env]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+  frontend:
+    build: .
+    command: ["streamlit", "run", "frontend/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      BACKEND_URL: "http://backend:8000"
+      # API_KEY is read from .env by the frontend container via env_file
+      # below; it must match the backend's API_KEY.
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./frontend:/app/frontend
+    env_file: [.env]
+    restart: unless-stopped

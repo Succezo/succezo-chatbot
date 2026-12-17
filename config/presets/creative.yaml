@@ -1,0 +1,4 @@
+name: creative
+description: "Higher temperature, chat-first. Retrieval still cited when used."
+generation: {temperature: 1.0, top_p: 0.95, max_tokens: 768}
+retrieval: {mode: chat, top_k: 3, hybrid_weight: 0.5, use_mmr: false}
