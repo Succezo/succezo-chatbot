@@ -40,3 +40,4 @@ dist-server/
 .coverage
 .coverage.*
 *.log
+*.egg-info/
